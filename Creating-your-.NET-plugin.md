@@ -33,25 +33,25 @@ Method must have return type of `async Task` only.
 After creating your own event handler you'll need to register it using `Commfort.Events.RegisterEventHandler(object Handler)`. Pass an instance (yes, instance) of your event handler to it.
 After all of this, uour plugin code must be like this:
 
-public class Main
-{
-    [PluginStart]
-    public static void PluginStart()
+    public class Main
     {
-        Commfort.Events.RegisterEventHandler(new EventsHandler());
-    }
-}
-
-public class EventsHandler
-{
-    public static async Task OnMessage(Commfort.Client.Events.MessageEvent e)
-    {
-        if (e.Message == "!command")
+        [PluginStart]
+        public static void PluginStart()
         {
-            await Commfort.Client.SendMessageAsync(e.Channel, $"{e.User.Name}> You just used sample command!");
+            Commfort.Events.RegisterEventHandler(new EventsHandler());
         }
     }
-}
+
+    public class EventsHandler
+    {
+        public static async Task OnMessage(Commfort.Client.Events.MessageEvent e)
+        {
+            if (e.Message == "!command")
+            {
+                await Commfort.Client.SendMessageAsync(e.Channel, $"{e.User.Name}> You just used sample command!");
+            }
+        }
+    }
 
 Compile your Class Library and place it inside the **Commfort/NetPlugins** folder. Load your Commfort chat and feel free to test it out! Note that you don't have to copy WCFSharp.dll too.
 
