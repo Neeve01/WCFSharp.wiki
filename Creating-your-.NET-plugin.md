@@ -8,7 +8,7 @@ To create .NET plugin for Commfort using WCFSharp, you'll need to create **Class
 Next, you'll need to reference WCFSharp library, either the project or built DLL. To reference a DLL you need to place your DLL somewhere, then open the project references and add it. 
 **YOU DON'T NEED TO REFERENCE WCFSharpWrapper.dll.**
 
-![Adding a reference](blob:http://imgur.com/4dd32589-e379-43a6-97a5-caa194ec759a)
+![Adding a reference](http://i.imgur.com/Z2OjlrG.png)
 
 # Adding entry point to your plugin
 After adding a reference you'll need to put a public static void somewhere in the code and mark it with [PluginStart] attribute. 
