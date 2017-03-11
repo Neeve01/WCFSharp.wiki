@@ -31,7 +31,7 @@ Method must have return type of `async Task` only.
 ![Very simple event handler](http://i.imgur.com/n1PMHst.png)
 
 After creating your own event handler you'll need to register it using `Commfort.Events.RegisterEventHandler(object Handler)`. Pass an instance (yes, instance) of your event handler to it.
-After all of this, uour plugin code must be like this:
+After all of this, your plugin code must be like this:
 
     public class Main
     {
